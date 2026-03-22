@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FARMAA — Sistema de Gestión</title>
+
+  <!-- Fuentes cálidas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="src/styles/variables.css">
+  <link rel="stylesheet" href="src/styles/styles.css">
+  <link rel="stylesheet" href="src/styles/sidebar.css">
+  <link rel="stylesheet" href="src/styles/pos.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SIDEBAR
+══════════════════════════════════════ -->
+<nav class="sidebar">
+
+  <div class="logo">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">PRUEBA DE fARMA</div>
+        <div class="logo-sub">v1.0 · Local</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-section">
+      <span class="nav-label">Principal</span>
+      <div class="nav-item active" data-panel="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" data-panel="pos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Punto de Venta
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-label">Inventario</span>
+      <div class="nav-item" data-panel="productos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Productos
+        <span class="nav-badge amber">3</span>
+      </div>
+      <div class="nav-item" data-panel="lotes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Lotes y Vencimientos
+        <span class="nav-badge">5</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-label">Facturación</span>
+      <div class="nav-item" data-panel="ventas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Historial Ventas
+      </div>
+      <div class="nav-item" data-panel="nuevo-producto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Nuevo Producto
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <span class="nav-label">Análisis</span>
+      <div class="nav-item" data-panel="reportes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Reportes
+      </div>
+    </div>
+  </div>
+
+  <!-- Turno activo -->
+  <div class="turno-chip">
+    <div class="turno-dot"></div>
+    <div class="turno-text">Turno activo</div>
+    <div class="turno-time" id="turno-time">08:00</div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="avatar">JP</div>
+      <div>
+        <div class="user-name">uSER</div>
+        <div class="user-role">cajero</div>
+      </div>
+    </div>
+  </div>
+
+</nav>
+
+<!-- ══════════════════════════════════════
+     MAIN
+══════════════════════════════════════ -->
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <div class="page-title" id="page-title">Dashboard</div>
+      <div class="page-sub" id="page-sub">Resumen del día · <span id="fecha-hoy"></span></div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-ghost" data-panel="nuevo-producto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nuevo Producto
+      </button>
+      <button class="btn btn-primary" data-panel="pos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Nueva Venta
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="panel active" id="panel-dashboard">
+
+      <div class="kpi-grid">
+        <div class="kpi-card accent">
+          <div class="kpi-label">Ventas hoy</div>
+          <div class="kpi-value accent">Q 4,280</div>
+          <div class="kpi-sub">↑ 12% vs ayer · 47 ventas</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">Ventas del mes</div>
+          <div class="kpi-value amber">Q 89,340</div>
+          <div class="kpi-sub">Meta: Q 120,000</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">Alertas inventario</div>
+          <div class="kpi-value green">8</div>
+          <div class="kpi-sub">3 stock bajo · 5 por vencer</div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-label">Lotes vencidos</div>
+          <div class="kpi-value red">2</div>
+          <div class="kpi-sub">Requieren retiro inmediato</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Ventas — últimos 7 días
+            </div>
+            <span class="badge badge-accent">En tiempo real</span>
+          </div>
+          <div class="section-body">
+            <div style="height:180px;">
+              <svg id="sales-chart" width="100%" height="100%" viewBox="0 0 500 160" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Alertas activas
+            </div>
+            <span class="badge badge-amber">8 pendientes</span>
+          </div>
+          <div class="section-body" style="padding:8px 16px;">
+            <div class="alert-row"><div class="alert-dot red"></div><div><div class="alert-name">Ibuprofeno MK 400mg</div><div class="alert-detail">Lote L-20240115 · venció hace 3 días</div></div><span class="alert-chip chip-red">VENCIDO</span></div>
+            <div class="alert-row"><div class="alert-dot amber"></div><div><div class="alert-name">Amoxil 500mg</div><div class="alert-detail">Lote L-20240220 · vence en 12 días</div></div><span class="alert-chip chip-amber">12 días</span></div>
+            <div class="alert-row"><div class="alert-dot amber"></div><div><div class="alert-name">Omeprazol 20mg</div><div class="alert-detail">Stock: 8 uds. · mínimo: 30</div></div><span class="alert-chip chip-amber">Stock bajo</span></div>
+            <div class="alert-row"><div class="alert-dot amber"></div><div><div class="alert-name">Paracetamol 500mg</div><div class="alert-detail">Lote L-20240310 · vence en 28 días</div></div><span class="alert-chip chip-amber">28 días</span></div>
+            <div class="alert-row"><div class="alert-dot amber"></div><div><div class="alert-name">Jeringa 5ml BD</div><div class="alert-detail">Stock: 45 uds. · mínimo: 100</div></div><span class="alert-chip chip-amber">Stock bajo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">Últimas ventas</div>
+            <button class="btn btn-ghost btn-sm" data-panel="ventas">Ver todas →</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Factura</th><th>Cliente</th><th>Cajero</th><th>Total</th><th>Estado</th></tr></thead>
+            <tbody id="dashboard-ventas-tbody"></tbody>
+          </table>
+        </div>
+        <div class="section">
+          <div class="section-head"><div class="section-title">Top productos del mes</div></div>
+          <div class="section-body" style="padding:8px 0;">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Producto</th><th>Uds.</th><th>Total</th></tr></thead>
+              <tbody>
+                <tr style="animation:fadeUp .2s both"><td class="mono" style="color:var(--amber)">01</td><td>Amoxil 500mg</td><td class="mono">248</td><td class="accent">Q 16,864</td></tr>
+                <tr style="animation:fadeUp .2s .05s both;opacity:0"><td class="mono" style="color:var(--text3)">02</td><td>Ibuprofeno MK</td><td class="mono">412</td><td class="accent">Q  9,270</td></tr>
+                <tr style="animation:fadeUp .2s .10s both;opacity:0"><td class="mono" style="color:var(--text3)">03</td><td>Omeprazol 20mg</td><td class="mono">189</td><td class="accent">Q  6,048</td></tr>
+                <tr style="animation:fadeUp .2s .15s both;opacity:0"><td class="mono" style="color:var(--text3)">04</td><td>Paracetamol 500mg</td><td class="mono">520</td><td class="accent">Q  5,200</td></tr>
+                <tr style="animation:fadeUp .2s .20s both;opacity:0"><td class="mono" style="color:var(--text3)">05</td><td>Jeringa 5ml</td><td class="mono">340</td><td class="accent">Q    510</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dashboard -->
+
+    <!-- ══ POS ══ -->
+    <div class="panel" id="panel-pos">
+      <div class="pos-layout">
+        <div class="pos-left">
+          <div class="scanner-area">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M3 5v4M3 5h4M3 19v-4M3 19h4M21 5v4M21 5h-4M21 19v-4M21 19h-4M7 12h4m2 0h4"/></svg>
+            <div class="scanner-input" style="flex:1">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+              <input type="text" id="barcode-input" placeholder="Escanear código de barras o escribir nombre..." autocomplete="off">
+            </div>
+            <button class="btn btn-primary" id="btn-scan">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Buscar
+            </button>
+          </div>
+
+          <div class="section product-grid-wrap">
+            <div class="section-head">
+              <div class="section-title">Productos rápidos</div>
+              <div class="search-bar" style="max-width:210px; padding:6px 11px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="product-filter" placeholder="Filtrar...">
+              </div>
+            </div>
+            <div class="product-grid" id="product-grid"></div>
+          </div>
+        </div>
+
+        <div class="pos-right">
+          <div class="cart-header">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Carrito de venta
+            <span id="cart-count" class="badge badge-accent" style="margin-left:auto;">0 items</span>
+          </div>
+          <div class="cart-cliente">
+            <input type="text" id="cliente-nombre" placeholder="Nombre del cliente (opcional)" style="flex:1; font-size:12px; padding:7px 11px;">
+            <input type="text" id="cliente-nit" placeholder="NIT / CF" style="width:100px; font-size:12px; padding:7px 11px;">
+          </div>
+          <div class="cart-items" id="cart-items">
+            <div class="cart-empty">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              El carrito está vacío
+            </div>
+          </div>
+          <div class="cart-footer">
+            <div class="cart-totals">
+              <div class="total-row"><span>Subtotal</span><span id="cart-subtotal">Q 0.00</span></div>
+              <div class="total-row"><span>Descuento</span><span style="color:var(--red)">Q 0.00</span></div>
+              <div class="total-row big"><span>TOTAL</span><span id="cart-total">Q 0.00</span></div>
+            </div>
+            <div class="cart-pago">
+              <select id="metodo-pago" style="flex:1; font-size:12px; padding:7px 11px;"><option value="EFECTIVO">Efectivo</option><option value="TARJETA">Tarjeta</option><option value="TRANSFERENCIA">Transferencia</option></select>
+              <input type="number" id="monto-pagado" placeholder="Monto recibido" style="flex:1; font-size:12px; padding:7px 11px;" min="0" step="0.01">
+            </div>
+            <button class="btn btn-primary btn-full" style="padding:11px;" id="btn-procesar-venta">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Procesar Venta · Generar Factura
+            </button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /pos -->
+
+    <!-- ══ PRODUCTOS ══ -->
+    <div class="panel" id="panel-productos">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+        <div class="search-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="productos-search" placeholder="Buscar nombre, genérico, código de barras..."></div>
+        <select id="productos-categoria" style="padding:8px 13px; font-size:13px;"><option value="">Todas las categorías</option><option>MEDICAMENTO_GENERICO</option><option>MEDICAMENTO_MARCA</option><option>INSUMO_MEDICO</option></select>
+        <button class="btn btn-ghost" id="btn-export-excel-productos"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/></svg>Exportar Excel</button>
+        <button class="btn btn-primary" data-panel="nuevo-producto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Agregar Producto</button>
+      </div>
+      <div class="section">
+        <table class="data-table">
+          <thead><tr><th>Nombre Comercial</th><th>Nombre Genérico</th><th>Forma</th><th>Cód. Barras</th><th>Precio Venta</th><th>Stock</th><th>Próx. Venc.</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="productos-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ LOTES ══ -->
+    <div class="panel" id="panel-lotes">
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="kpi-card red"><div class="kpi-label">Lotes vencidos</div><div class="kpi-value red">2</div><div class="kpi-sub">Retirar del inventario</div></div>
+        <div class="kpi-card amber"><div class="kpi-label">Por vencer (30 días)</div><div class="kpi-value amber">5</div><div class="kpi-sub">Priorizar ventas</div></div>
+        <div class="kpi-card green"><div class="kpi-label">Lotes activos</div><div class="kpi-value green">38</div><div class="kpi-sub">En buen estado</div></div>
+      </div>
+      <div class="section">
+        <div class="section-head">
+          <div class="section-title">Trazabilidad de Lotes</div>
+          <div style="display:flex; gap:8px;">
+            <select id="lotes-filtro-estado" style="font-size:12px; padding:5px 10px;"><option value="">Todos los estados</option><option value="ACTIVO">Activo</option><option value="POR_VENCER">Por vencer</option><option value="VENCIDO">Vencido</option></select>
+            <button class="btn btn-ghost btn-sm" id="btn-export-lotes">Exportar</button>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Producto</th><th>N° Lote</th><th>Proveedor</th><th>Ingreso</th><th>Vencimiento</th><th>Cant. Inicial</th><th>Stock Actual</th><th>Estado</th></tr></thead>
+          <tbody id="lotes-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ VENTAS ══ -->
+    <div class="panel" id="panel-ventas">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+        <div class="search-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="ventas-search" placeholder="Buscar factura, cliente, NIT..."></div>
+        <label style="font-size:12px; text-transform:none; color:var(--text2); letter-spacing:0">Desde</label>
+        <input type="date" id="ventas-desde" style="padding:8px 12px; font-size:13px; width:150px;">
+        <label style="font-size:12px; text-transform:none; color:var(--text2); letter-spacing:0">Hasta</label>
+        <input type="date" id="ventas-hasta" style="padding:8px 12px; font-size:13px; width:150px;">
+        <button class="btn btn-ghost" id="btn-export-ventas-pdf">Exportar PDF</button>
+      </div>
+      <div class="section">
+        <table class="data-table">
+          <thead><tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th>NIT</th><th>Cajero</th><th>Método</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="ventas-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══ NUEVO PRODUCTO ══ -->
+    <div class="panel" id="panel-nuevo-producto">
+      <div style="max-width:860px;">
+        <div class="form-section-title">Identificación del medicamento</div>
+        <div class="form-grid">
+          <div class="field"><label>Nombre Comercial *</label><input type="text" id="np-nombre-comercial" placeholder="Ej: Amoxil 500mg"></div>
+          <div class="field"><label>Nombre Genérico (DCI) *</label><input type="text" id="np-nombre-generico" placeholder="Ej: Amoxicilina"></div>
+          <div class="field"><label>Código de Barras</label><div style="display:flex;gap:6px;"><input type="text" id="np-codigo-barras" placeholder="Escanear o ingresar manualmente" style="flex:1;"><button class="btn btn-ghost" id="btn-abrir-scanner" style="padding:8px 12px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5v4M3 5h4M3 19v-4M3 19h4M21 5v4M21 5h-4M21 19v-4M21 19h-4"/></svg></button></div></div>
+          <div class="field"><label>Categoría *</label><select id="np-categoria"><option value="MEDICAMENTO_GENERICO">Medicamento Genérico</option><option value="MEDICAMENTO_MARCA">Medicamento Marca</option><option value="INSUMO_MEDICO">Insumo Médico</option><option value="COSMETICO">Cosmético</option><option value="SUPLEMENTO">Suplemento</option></select></div>
+        </div>
+
+        <div class="form-section-title">Composición farmacéutica</div>
+        <div class="form-grid cols-3">
+          <div class="field"><label>Forma Farmacéutica *</label><select id="np-forma"><option>TABLETA</option><option>CAPSULA</option><option>JARABE</option><option>INYECTABLE</option><option>CREMA</option><option>GEL</option><option>GOTAS</option><option>OTRO</option></select></div>
+          <div class="field"><label>Concentración</label><input type="text" id="np-concentracion" placeholder="Ej: 500mg, 250ml"></div>
+          <div class="field"><label>Vía de Administración *</label><select id="np-via"><option>ORAL</option><option>INTRAVENOSA</option><option>TOPICA</option><option>INHALATORIA</option><option>OTRO</option></select></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Principios Activos *</label><input type="text" id="np-principios" placeholder="Ej: Amoxicilina trihidrato"></div>
+          <div class="field"><label>Excipientes</label><input type="text" id="np-excipientes" placeholder="Celulosa microcristalina..."></div>
+        </div>
+
+        <div class="form-section-title">Fabricante y registro sanitario</div>
+        <div class="form-grid cols-3">
+          <div class="field"><label>Fabricante *</label><input type="text" id="np-fabricante" placeholder="Ej: GlaxoSmithKline"></div>
+          <div class="field"><label>Titular del Registro</label><input type="text" id="np-titular" placeholder="Empresa responsable"></div>
+          <div class="field"><label>Registro Sanitario</label><input type="text" id="np-registro" placeholder="GT-M-001234"></div>
+        </div>
+
+        <div class="form-section-title">Almacenamiento y presentación</div>
+        <div class="form-grid cols-3">
+          <div class="field span-2"><label>Condiciones de Almacenamiento</label><input type="text" id="np-condiciones" placeholder="Temperatura &lt; 30°C, lugar seco, proteger de la luz"></div>
+          <div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;"><div><label>Temp. mín °C</label><input type="number" id="np-temp-min" placeholder="15"></div><div><label>Temp. máx °C</label><input type="number" id="np-temp-max" placeholder="30"></div></div>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Presentación Comercial</label><input type="text" id="np-presentacion" placeholder="Caja x 16 cápsulas, Frasco x 100 ml"></div>
+          <div class="field"><label>¿Requiere Receta Médica?</label><select id="np-receta"><option value="false">No requiere receta</option><option value="true">Sí requiere receta</option></select></div>
+        </div>
+
+        <div class="form-section-title">Indicaciones y precios</div>
+        <div class="form-grid cols-1"><div class="field"><label>Indicaciones Terapéuticas</label><textarea id="np-indicaciones" placeholder="Infecciones bacterianas: neumonía, otitis media, faringitis..."></textarea></div></div>
+        <div class="form-grid cols-3">
+          <div class="field"><label>Precio Compra (Q)</label><input type="number" id="np-precio-compra" placeholder="0.00" step="0.01" min="0"></div>
+          <div class="field"><label>Precio Venta (Q) *</label><input type="number" id="np-precio-venta" placeholder="0.00" step="0.01" min="0.01"></div>
+          <div class="field"><label>Stock Mínimo (alerta)</label><input type="number" id="np-stock-minimo" value="10" min="0"></div>
+        </div>
+        <div style="display:flex;gap:10px;padding-top:12px;border-top:1px solid var(--border);margin-top:6px;">
+          <button class="btn btn-primary" id="btn-guardar-producto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Guardar Producto</button>
+          <button class="btn btn-ghost" id="btn-guardar-y-lote">Guardar y Agregar Lote</button>
+          <button class="btn btn-ghost" style="margin-left:auto;" data-panel="productos">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ REPORTES ══ -->
+    <div class="panel" id="panel-reportes">
+      <div style="display:flex;gap:2px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:3px;width:fit-content;margin-bottom:16px;">
+        <div class="report-tab active" data-periodo="turno">Turno actual</div>
+        <div class="report-tab" data-periodo="dia">Día</div>
+        <div class="report-tab" data-periodo="mes">Mes</div>
+        <div class="report-tab" data-periodo="año">Año</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card accent"><div class="kpi-label">Total ventas</div><div class="kpi-value accent" id="rep-total-ventas">Q 4,280</div><div class="kpi-sub" id="rep-sub-ventas">47 transacciones</div></div>
+        <div class="kpi-card red"><div class="kpi-label">Devoluciones</div><div class="kpi-value red" id="rep-devoluciones">Q 120</div><div class="kpi-sub">1 devolución</div></div>
+        <div class="kpi-card amber"><div class="kpi-label">Total neto</div><div class="kpi-value amber" id="rep-neto">Q 4,160</div><div class="kpi-sub">Efectivo en caja</div></div>
+        <div class="kpi-card green"><div class="kpi-label">Ticket promedio</div><div class="kpi-value green" id="rep-ticket">Q 91</div><div class="kpi-sub">Por transacción</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="section">
+          <div class="section-head">
+            <div class="section-title">Ventas por hora</div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-ghost btn-sm" id="btn-rep-pdf">PDF</button>
+              <button class="btn btn-ghost btn-sm" id="btn-rep-excel">Excel</button>
+            </div>
+          </div>
+          <div class="section-body"><div style="height:180px;"><svg id="hourly-chart" width="100%" height="100%" viewBox="0 0 500 160" preserveAspectRatio="none"></svg></div></div>
+        </div>
+        <div class="section">
+          <div class="section-head"><div class="section-title">Top 5 productos del período</div></div>
+          <div class="section-body" style="padding:8px 0;">
+            <table class="data-table"><thead><tr><th>#</th><th>Producto</th><th>Uds.</th><th>Total</th></tr></thead><tbody>
+              <tr><td class="mono" style="color:var(--amber)">01</td><td>Amoxil 500mg</td><td class="mono">12</td><td class="accent">Q 816</td></tr>
+              <tr><td class="mono" style="color:var(--text3)">02</td><td>Ibuprofeno MK</td><td class="mono">24</td><td class="accent">Q 540</td></tr>
+              <tr><td class="mono" style="color:var(--text3)">03</td><td>Omeprazol 20mg</td><td class="mono">9</td><td class="accent">Q 288</td></tr>
+              <tr><td class="mono" style="color:var(--text3)">04</td><td>Paracetamol 500mg</td><td class="mono">30</td><td class="accent">Q 300</td></tr>
+              <tr><td class="mono" style="color:var(--text3)">05</td><td>Jeringa 5ml</td><td class="mono">50</td><td class="accent">Q  75</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btn-rep-imprimir-cierre">Exportar Reporte PDF</button>
+        <button class="btn btn-ghost" id="btn-rep-excel-full">Exportar Excel</button>
+        <button class="btn btn-ghost">🖨 Imprimir Cierre de Turno</button>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<div class="toast" id="toast"></div>
+
+<!-- Scripts -->
+<script src="src/data/data.js"></script>
+<script src="src/app.js"></script>
+<script src="src/modules.js"></script>
+<script src="src/pos.js"></script>
+
+</body>
+</html>

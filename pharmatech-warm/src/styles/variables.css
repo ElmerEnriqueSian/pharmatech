@@ -1,0 +1,73 @@
+/* ─────────────────────────────────────────────────────────────
+   PharmaTech — Paleta CÁLIDA
+   Tonos tierra, ámbar, naranja suave, crema oscura
+───────────────────────────────────────────────────────────── */
+:root {
+  /* Fondos */
+  --bg:        #16120e;
+  --bg2:       #1e1812;
+  --bg3:       #261f17;
+  --bg4:       #2e261c;
+
+  /* Bordes */
+  --border:    #3d3020;
+  --border2:   #4f3f28;
+
+  /* Texto */
+  --text:      #f0e6d3;
+  --text2:     #a8947a;
+  --text3:     #6e5c47;
+
+  /* Acento principal — naranja cálido */
+  --accent:    #f07c2a;
+  --accent-bg: #2a1a08;
+  --accent-dim:#3d2510;
+
+  /* Verde suave (éxito / activo) */
+  --green:     #7ec87a;
+  --green-bg:  #0f2010;
+  --green-dim: #1c3518;
+
+  /* Ámbar dorado (advertencia) */
+  --amber:     #f5c842;
+  --amber-bg:  #231900;
+  --amber-dim: #382b00;
+
+  /* Rojo cálido (error / vencido) */
+  --red:       #e8614a;
+  --red-bg:    #2a0f09;
+  --red-dim:   #3d1510;
+
+  /* Azul tenue (info / métodos pago) */
+  --blue:      #7ab4e8;
+  --blue-bg:   #0d1e30;
+
+  /* Tipografía */
+  --font-head: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout */
+  --nav-w:    228px;
+  --radius:   10px;
+  --radius-lg:14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar cálido */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
